@@ -30,6 +30,20 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Generate CI debug keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -noprompt
+          test -f debug.keystore
+
       - name: Set up Gradle 9.9.3
         uses: gradle/actions/setup-gradle@v6
         with:
@@ -39,6 +53,7 @@ jobs:
         run: |
           java -version
           gradle --version
+          keytool -list -keystore debug.keystore -storepass android
 
       - name: Check Gradle configuration
         run: gradle --no-daemon --stacktrace help

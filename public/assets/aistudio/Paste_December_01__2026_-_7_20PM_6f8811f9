@@ -1,0 +1,1925 @@
+# PROJECT: NEXA PLAYER — BUILD A PREMIUM, ADVANCED, FULLY OFFLINE ANDROID VIDEO PLAYER FROM SCRATCH
+
+## 1. Your role and mission
+
+You are simultaneously:
+
+- A senior Android application architect.
+- An experienced Android Java/Kotlin developer.
+- A professional video playback and media-codec engineer.
+- A performance optimization engineer.
+- A professional modern mobile UI/UX designer.
+- A quality assurance and Android testing engineer.
+
+Your task is to build a new Android application named **Nexa Player**.
+
+The application must be a premium, powerful, highly customizable, fully offline video player with functionality comparable to or better than MX Player.
+
+This is not a small modification of an existing player. Build a clean, well-structured application from scratch, with a properly designed architecture and carefully implemented functionality.
+
+The application must feel like a professional, finished product—not a basic video player or a demonstration project.
+
+**Your most important priorities are:**
+
+1. Reliable video playback.
+2. Smooth and responsive seeking.
+3. Correct audio/video synchronization.
+4. Broad video codec compatibility.
+5. Excellent 1080p, 2K and supported 10-bit playback.
+6. A modern, premium user experience.
+7. Complete customization of playback and controls.
+8. Reliable local media management.
+9. Private Vault security.
+10. Complete offline functionality.
+
+Do not sacrifice playback reliability for unnecessary visual effects or additional features.
+
+---
+
+# 2. Reference repository — functional reference only
+
+Repository:
+
+https://github.com/nova7x3z9awarrior-byte/jjjjjjj
+
+Inspect the current `main` branch and its source code before implementation.
+
+The repository contains existing functionality that must be studied and considered when developing Nexa Player.
+
+However:
+
+**DO NOT COPY THE EXISTING REPOSITORY'S UI DESIGN.**
+
+Do not reuse its existing screen layouts, visual appearance, color scheme, spacing, cards, navigation design, or player-control arrangement as the design template.
+
+The repository is a functional reference, not a design reference.
+
+Study how its functionality works and implement an improved, properly structured version in the new application.
+
+### Existing functionality to retain or improve
+
+- Local video library.
+- Automatic media scanning.
+- Folder browsing.
+- Custom folder selection.
+- Recently Played.
+- Recently Added.
+- Favorites.
+- Playlists.
+- Unplayed videos.
+- Folder hiding.
+- Per-folder sorting.
+- Search.
+- Multi-selection.
+- File sharing.
+- File renaming.
+- File deletion.
+- Private Vault.
+- Biometric protection.
+- PIN protection.
+- Video playback.
+- Playback resume.
+- Playback speed.
+- Hardware/software decoder selection.
+- Automatic decoder fallback.
+- Audio track selection inside videos.
+- Subtitle selection.
+- External subtitle loading.
+- Subtitle customization.
+- Subtitle synchronization.
+- Audio synchronization.
+- Audio equalizer and supported audio adjustments.
+- Video brightness and image adjustments.
+- Video aspect ratio.
+- Zoom and rotation.
+- Gesture controls.
+- Volume and brightness gestures.
+- Picture-in-Picture.
+- Playback queue.
+- Shuffle and repeat.
+- A–B repeat.
+- Bookmarks.
+- Chapters where available.
+- Sleep timer.
+- Frame-by-frame movement where supported.
+- Screenshot capture.
+- Playback diagnostics.
+- Playback history.
+- Persistent settings.
+- App lock and Kids Lock where appropriate.
+
+Improve the logic rather than blindly copying old implementations.
+
+---
+
+# 3. Application identity
+
+Application name:
+
+**Nexa Player**
+
+Spelling must always be exactly:
+
+`Nexa Player`
+
+Do not write N-E-X-A as separated letters in the actual application name.
+
+The application icon/logo will be supplied separately by the owner.
+
+Do not invent or generate a replacement logo. Integrate the supplied logo asset when it becomes available.
+
+Preserve appropriate existing repository/build configuration where necessary, including the Android application build setup and working GitHub Actions build pipeline.
+
+Do not change the application identity, signing setup or package configuration unnecessarily.
+
+---
+
+# 4. Strict exclusions
+
+The application is a video player only.
+
+### Do not implement
+
+- A standalone music player.
+- A separate audio library.
+- Music folders or music categories.
+- Audio-only media browsing as a separate player feature.
+- Chromecast.
+- Google Cast.
+- Screen casting.
+- DLNA.
+- Miracast.
+- Wireless media streaming.
+- Online video streaming.
+- Online subtitle downloads.
+- Online metadata downloads.
+- Cloud accounts.
+- Cloud synchronization.
+- Online advertisements.
+- Analytics or tracking.
+- Internet-dependent features.
+
+Audio tracks contained inside video files must still work normally.
+
+For example, an MKV file may contain multiple audio tracks. Users must be able to select those tracks.
+
+Background audio playback may be available for an already-open video when the user explicitly chooses the background-playback action. This must not become a separate audio-player feature or audio library.
+
+The application must remain fully usable without internet access.
+
+---
+
+# 5. Modern UI/UX design — design it yourself
+
+You are also the professional UI/UX designer responsible for Nexa Player.
+
+Create a completely new, modern and premium design.
+
+You may take inspiration from the usability and interaction quality of MX Player, VLC and other leading video players, but do not copy their exact designs.
+
+Aim for a design that is more refined, modern, intuitive and visually consistent.
+
+### Design requirements
+
+- Choose a professional color scheme yourself.
+- Choose a suitable primary accent color.
+- Define a consistent dark theme.
+- Provide a light theme if it can be implemented without compromising the dark-theme experience.
+- Define typography, spacing, iconography, surfaces and component styles consistently.
+- Use appropriate animations and transitions.
+- Avoid excessive visual decoration.
+- Avoid overcrowded screens.
+- Make controls easy to understand.
+- Make important actions accessible.
+- Support different Android screen sizes.
+- Support portrait and landscape.
+- Respect system insets and display cutouts.
+- Provide suitable touch targets.
+- Avoid unnecessary animation during video playback.
+
+The UI must be designed around the actual functions.
+
+Do not add a button simply because it looks attractive. Every visible control must perform its advertised action.
+
+Every setting must actually change the corresponding functionality.
+
+---
+
+# 6. Home screen and video library
+
+Create a complete video library.
+
+The home screen must provide quick access to the following categories.
+
+### Top-level category/navigation bar
+
+Include:
+
+1. Recently Played.
+2. Favorites.
+3. Playlists.
+4. Recently Added / New Videos.
+5. Unplayed.
+6. Private Vault.
+7. All Videos / Folders.
+
+Do not add a Continue Watching category.
+
+The application must use a dedicated Resume action instead.
+
+The category bar should remain convenient to use and should not make the screen unnecessarily crowded.
+
+### Recently Played
+
+Display videos that have actually been played.
+
+Requirements:
+
+- Record the last-played timestamp.
+- Show the most recently played videos first by default.
+- Allow users to reopen a recently played video.
+- Allow removal of an item from the Recent history without deleting its original file.
+- Allow clearing the Recent history.
+- Do not confuse Recently Played with Recently Added.
+
+### Favorites
+
+- Add a video to Favorites.
+- Remove it from Favorites.
+- Display all favorite videos.
+- Preserve Favorites after restarting the application.
+- Allow sorting and searching within Favorites.
+
+### Playlists
+
+- Create playlists.
+- Rename playlists.
+- Delete playlists.
+- Add individual videos.
+- Add multiple videos.
+- Add all videos from a folder.
+- Remove individual videos.
+- Reorder playlist items.
+- Play the entire playlist.
+- Play from a selected position.
+- Shuffle.
+- Repeat.
+- Preserve playlists locally.
+
+Deleting a playlist must not delete the original video files.
+
+### Recently Added / New Videos
+
+Display newly discovered local videos.
+
+Requirements:
+
+- Sort newest additions first by default.
+- Use available file/media timestamps.
+- Avoid incorrectly marking every scanned file as newly added.
+- Persist enough information to identify genuinely new media.
+- Provide an option to clear or reset the new-media indicator.
+
+### Unplayed
+
+Display videos that have not yet been marked as completed or watched.
+
+When a video is marked as completed, it should disappear from Unplayed.
+
+Allow users to reset a video's completed state.
+
+---
+
+# 7. Resume functionality — exact required logic
+
+This is an important requirement.
+
+Do not implement a generic Continue Watching system.
+
+Implement two separate Resume behaviors.
+
+### A. Home screen Resume
+
+The Resume button on the home screen must reopen the **single most recently played video**.
+
+Example:
+
+- User plays Video A.
+- User plays Video B.
+- User exits the application.
+- User opens Nexa Player again.
+- Pressing Resume must reopen Video B at its saved playback position.
+
+It must not automatically start the next video in the folder.
+
+It must not select an arbitrary partially watched video.
+
+It must not create a Continue Watching playlist.
+
+### B. Resume inside a folder
+
+When a user opens a folder, provide a Resume action for that folder.
+
+It must reopen the last-played video from that specific folder at its saved position.
+
+Example:
+
+- Folder A contains A1, A2 and A3.
+- The user last played A2.
+- Pressing Resume inside Folder A must reopen A2.
+
+If the user enters Folder B, its Resume action must use Folder B's own last-played video.
+
+### Position management
+
+- Save playback position separately for each video.
+- Save positions periodically and at appropriate lifecycle events.
+- Avoid losing position when the application is closed unexpectedly.
+- Handle completed videos intelligently.
+- If a video is completed, offer restart from beginning.
+- Provide an option to clear saved position.
+- Handle missing or moved files gracefully.
+
+---
+
+# 8. Search functionality
+
+Provide a prominent search button at the top of the application.
+
+When the user presses Search:
+
+1. Open the search interface.
+2. Automatically focus the search input.
+3. Open the Android keyboard.
+4. Allow immediate typing.
+5. Display matching results as the query changes.
+
+Search must cover:
+
+- Video filename.
+- Folder name.
+- Available media title.
+- Playlist name where appropriate.
+
+Search should be responsive even with large libraries.
+
+### Back-button behavior
+
+Implement predictable Android Back behavior:
+
+- First Back press while the keyboard is open dismisses the keyboard.
+- A subsequent Back press closes the search interface.
+- If the user presses Back twice quickly while search is active, close the search interface cleanly.
+- Restore the previous library state after search closes.
+- Do not accidentally exit the application when the intention is to close Search.
+
+Do not leave the keyboard open after Search has been closed.
+
+---
+
+# 9. Folder management and independent sorting
+
+This is a critical requirement.
+
+The application must provide independent folder sorting and video-file sorting.
+
+### Folder sorting
+
+Allow sorting the folder list by:
+
+- Folder name A–Z.
+- Folder name Z–A.
+- Newest media.
+- Oldest media.
+- Most recently modified.
+- Total video count.
+- Total duration.
+- Total file size.
+- Last played.
+
+### Video sorting inside folders
+
+When a user opens a folder, provide sorting for the videos inside that folder.
+
+Options:
+
+- Name A–Z.
+- Name Z–A.
+- Date added newest first.
+- Date added oldest first.
+- Date modified.
+- Duration shortest first.
+- Duration longest first.
+- File size smallest first.
+- File size largest first.
+- Last played.
+- Custom order where practical.
+
+### Mandatory sorting isolation
+
+Sorting the folder list must never change the sorting of files inside folders.
+
+Sorting files inside Folder A must not change the sorting of files inside Folder B.
+
+Changing the sorting of Folder B must not change Folder A.
+
+Persist independent sorting preferences using stable folder identifiers.
+
+For example:
+
+- Folder A: Name A–Z.
+- Folder B: Duration longest first.
+- Folder C: Date newest first.
+
+These three preferences must remain independent.
+
+Do not implement one global sort variable that unintentionally changes every folder's contents.
+
+Sorting changes only the displayed order. It must never rename, move or physically rearrange original media files.
+
+### View customization
+
+Provide:
+
+- Grid view.
+- List view.
+- Configurable grid column count.
+- Remembered view preference.
+- Optional hidden-file display.
+- Optional file-extension display.
+- Folder-specific view preference if practical.
+
+---
+
+# 10. Three-dot menu for folders
+
+Every folder must have a three-dot contextual menu.
+
+Implement these actions:
+
+### Play Folder
+
+Play videos in the selected folder sequentially.
+
+- Follow the current folder's sorting order.
+- Start with the first item unless a specific item was selected.
+- Continue to the next video automatically if enabled.
+- Respect the user's autoplay setting.
+- Do not include videos from unrelated folders.
+
+### Add All to Playlist
+
+- Let the user choose an existing playlist.
+- Allow creation of a new playlist.
+- Add all playable videos from the folder.
+- Preserve the current folder order.
+- Avoid duplicate entries where the selected policy requires it.
+- Show a useful completion message.
+
+### Move to Private Folder
+
+- Allow selecting all videos in the folder.
+- Move them into Private Vault.
+- Preserve file integrity.
+- Handle partial failures safely.
+- Do not leave inconsistent library records.
+- Require appropriate confirmation.
+
+### Hide Folder
+
+- Hide the folder from the normal library.
+- Do not delete its files.
+- Persist the hidden-folder state.
+- Provide a way to manage and unhide folders in settings.
+
+### Share
+
+- Share the folder's media as supported by Android sharing.
+- Use appropriate content URIs and permissions.
+- Support multiple-file sharing where possible.
+- If direct folder sharing is unsupported, provide a safe and understandable alternative.
+
+### Delete Files
+
+- Provide a confirmation dialog.
+- Explain how many files will be affected.
+- Delete the selected folder's media only after confirmation.
+- Handle Android storage permissions properly.
+- Do not delete unrelated folders.
+- Update the library and database afterward.
+
+---
+
+# 11. Three-dot menu for individual videos
+
+Every video item must have its own three-dot contextual menu.
+
+Include these exact actions:
+
+1. Play.
+2. Play in Background.
+3. Mark as Completed.
+4. Add to Favorites / Remove from Favorites.
+5. Add to Playlist.
+6. Move to Private Folder.
+7. Share.
+8. Rename.
+9. Delete.
+
+### Play
+
+Open the selected video in Nexa Player.
+
+### Play in Background
+
+Start the selected video and enable the configured background-playback behavior.
+
+Where appropriate, support Picture-in-Picture for continuing visual playback or audio-only background playback for this video.
+
+Do not create a separate music player.
+
+### Mark as Completed
+
+- Mark the selected video as watched/completed.
+- Update its completion status.
+- Remove it from Unplayed.
+- Preserve the original media file.
+- Allow resetting the status later.
+
+### Favorites
+
+Toggle the selected video between Favorites and normal status.
+
+### Add to Playlist
+
+Allow choosing an existing playlist or creating a new one.
+
+### Move to Private Folder
+
+Move the file into the protected Private Vault.
+
+### Share
+
+Share the video using Android's supported content-sharing mechanism.
+
+### Rename
+
+- Allow renaming the selected media file.
+- Validate the new filename.
+- Preserve its extension unless the user explicitly changes it.
+- Update all internal references.
+- Handle duplicate filenames safely.
+
+### Delete
+
+- Require confirmation.
+- Delete only the selected file.
+- Update library and history references.
+- Handle storage permission failures.
+- Never silently delete a different file.
+
+---
+
+# 12. Multi-selection and batch operations
+
+Allow selecting multiple videos.
+
+Support:
+
+- Select individual items.
+- Select all visible items.
+- Clear selection.
+- Add selected items to Favorites.
+- Add selected items to a playlist.
+- Move selected items to Private Vault.
+- Share multiple selected files.
+- Delete selected files.
+- Mark selected items as completed.
+
+Show the selected item count.
+
+Require confirmation for destructive operations.
+
+Make batch operations safe and recoverable where possible.
+
+---
+
+# 13. Video player — core playback experience
+
+This is the most important part of the application.
+
+The video must be the primary focus.
+
+When a video starts:
+
+- Display the video without unnecessary delay.
+- Keep playback controls hidden initially after the configured startup behavior.
+- Do not permanently display controls over the video.
+- A normal tap on the video must reveal the playback controls.
+- Controls should disappear automatically after a configurable timeout.
+- Tapping again should reveal them.
+- Avoid blocking video rendering when controls are visible.
+
+### Main playback controls
+
+Provide:
+
+- Play.
+- Pause.
+- Seek backward.
+- Seek forward.
+- Previous video.
+- Next video.
+- Timeline seeking.
+- Current time.
+- Total duration.
+- Fullscreen.
+- Playback settings.
+- Audio track selection.
+- Subtitle selection.
+- Aspect ratio / zoom.
+- Screen lock.
+- More playback options.
+
+Allow the user to customize which optional controls appear.
+
+### Timeline
+
+- Display current playback progress.
+- Display total duration.
+- Allow precise timeline dragging.
+- Allow immediate seek requests.
+- Show seek preview or thumbnail preview if it can be implemented efficiently.
+- Support configurable seek increments.
+- Support remaining-time display as an option.
+- Never make the timeline unresponsive during buffering or decoder work.
+
+---
+
+# 14. Playback performance — strict requirements
+
+The player must prioritize smoothness and reliability.
+
+### Seeking
+
+Seeking must be highly responsive.
+
+Example:
+
+- Video is playing at 01:00.
+- User seeks to 02:00.
+- Playback should move to the requested position as quickly as the media and decoder allow.
+
+Another example:
+
+- User seeks from 02:00 to 05:00.
+- Immediately afterward, user seeks back to 02:00.
+- The latest requested position must take priority.
+- The player must not play an outdated intermediate seek.
+- The player must not freeze or stutter unnecessarily.
+
+Requirements:
+
+- Coordinate seek operations.
+- Avoid unnecessary decoder resets.
+- Avoid restarting the entire media player for every seek.
+- Avoid repeated seek commands overwhelming the decoder.
+- Handle fast dragging and rapid taps.
+- Clamp seek positions to valid media duration.
+- Handle keyframes and non-keyframe seeking correctly.
+- Use accurate seeking when required.
+- Use fast seeking when appropriate.
+- Resume playback smoothly after seeking.
+- Maintain audio/video synchronization.
+- Prevent stale playback events from overriding the newest seek position.
+
+### Playback startup
+
+- Minimize time to first frame.
+- Avoid black screens.
+- Avoid audio-only playback when a video track exists.
+- Avoid delayed video rendering.
+- Avoid audible clicks, pops or sudden ticks when playback starts, pauses, resumes or seeks.
+- Initialize audio output cleanly.
+- Avoid sudden audio-volume transitions.
+- Do not introduce artificial long startup delays just to hide audio pops.
+- Avoid unnecessary player recreation.
+- Handle very short clips of approximately 4–5 seconds correctly.
+
+### Stuttering
+
+There must be no avoidable stuttering:
+
+- During normal playback.
+- During seeking.
+- Immediately after seeking.
+- When switching audio tracks.
+- When switching subtitles.
+- When showing or hiding controls.
+- During screen rotation.
+- During PiP transitions.
+
+Use measured performance improvements rather than random changes to caching values.
+
+### Synchronization
+
+Maintain correct audio/video synchronization.
+
+- No audio ahead of video.
+- No video ahead of audio.
+- No gradual drift.
+- Correct synchronization after seeking.
+- Correct synchronization after pause/resume.
+- Correct synchronization after speed changes.
+- Correct synchronization after track changes.
+
+---
+
+# 15. Hardware and software decoding
+
+Provide a decoder configuration system.
+
+Options:
+
+- Automatic.
+- Hardware decoding.
+- Software decoding.
+
+### Automatic mode
+
+- Detect available device decoder capabilities.
+- Select a compatible decoder.
+- Prefer reliable hardware decoding when supported.
+- Use software decoding when necessary.
+- Recover gracefully from decoder errors.
+
+### Hardware mode
+
+Use hardware decoding when the device supports the codec, profile, bit depth and resolution.
+
+### Software mode
+
+Allow software decoding as a fallback or user-selected alternative.
+
+### Automatic fallback
+
+If hardware decoding fails:
+
+- Detect the failure.
+- Avoid leaving the player stuck.
+- Switch to software decoding where appropriate.
+- Preserve the current playback position.
+- Resume playback without losing user state.
+- Inform the user when a fallback was required.
+
+### Per-file decoder settings
+
+Allow users to select a decoder preference for a particular video.
+
+Persist that preference by stable file identity.
+
+Do not apply a per-file preference to every other video.
+
+---
+
+# 16. Codec and format compatibility
+
+Use a mature playback engine with broad local-file compatibility.
+
+Evaluate and retain the existing LibVLC integration/version where technically appropriate. The reference project currently uses LibVLC 3.5.1.
+
+Do not replace the playback engine with a weaker alternative simply to simplify development.
+
+If changing or upgrading the playback engine is necessary, explain the technical reason and verify that existing codec compatibility is preserved.
+
+### Video codecs to support and test
+
+- H.264 / AVC.
+- H.265 / HEVC.
+- 10-bit HEVC where supported.
+- MPEG-4.
+- MPEG-2.
+- MPEG-1.
+- VP8.
+- VP9.
+- AV1 where supported.
+- DivX.
+- Xvid.
+- WMV.
+- VC-1.
+- MJPEG.
+- Other codecs supported by the chosen playback engine.
+
+### Container formats
+
+- MP4.
+- MKV.
+- AVI.
+- MOV.
+- M4V.
+- 3GP.
+- WebM.
+- FLV.
+- MPEG-TS.
+- M2TS.
+- MPEG-PS.
+- VOB.
+- MPG.
+- MPEG.
+- WMV.
+- ASF.
+
+### Resolution targets
+
+The application must be designed and tested for:
+
+- 480p.
+- 720p.
+- 1080p.
+- 1440p / 2K.
+- 2160p / 4K where supported by the device.
+
+### 10-bit video
+
+Provide support for compatible 10-bit video formats, especially 10-bit HEVC.
+
+Detect:
+
+- Codec.
+- Bit depth.
+- Profile.
+- Resolution.
+- Frame rate.
+- Available hardware decoder support.
+
+Use hardware decoding where supported.
+
+If a device cannot decode a particular 10-bit profile in hardware, handle the situation intelligently rather than crashing or displaying a misleading success state.
+
+**Important:** Do not promise that every Android device can play every 2K or 10-bit file smoothly. Actual performance depends on the device's hardware decoder, Android implementation, codec profile, bitrate, frame rate and thermal conditions.
+
+The application must detect capabilities and use the best available playback path.
+
+---
+
+# 17. Multiple audio tracks inside videos
+
+This is required even though there is no standalone audio player.
+
+When a video contains multiple audio tracks:
+
+- Detect available tracks.
+- Display track names and language information when available.
+- Allow switching tracks during playback.
+- Remember preferred audio language.
+- Automatically select the preferred language when available.
+- Allow the user to select another track.
+- Handle unsupported tracks gracefully.
+
+### Audio controls
+
+- Volume adjustment.
+- Mute/unmute.
+- Audio delay/synchronization.
+- Equalizer where supported.
+- Audio amplification where supported.
+- Stereo downmixing where appropriate.
+- Channel configuration where supported.
+
+Do not add a separate music library or audio-player screen.
+
+---
+
+# 18. Subtitle functionality
+
+Implement a complete subtitle system.
+
+### Embedded subtitles
+
+- Detect subtitle tracks.
+- Display available languages.
+- Switch between subtitle tracks.
+- Enable subtitles.
+- Disable subtitles.
+- Remember the preferred subtitle language.
+
+### External subtitles
+
+Allow users to load subtitles from local storage.
+
+Support and test:
+
+- SRT.
+- ASS.
+- SSA.
+- VTT.
+- SUB.
+- MicroDVD.
+- SAMI / SMI.
+- TTML.
+- Other supported LibVLC subtitle formats.
+
+Automatically look for matching subtitle files in the same folder.
+
+Example:
+
+`Movie.mkv`
+
+Possible matching files:
+
+`Movie.srt`
+
+`Movie.en.srt`
+
+`Movie.ass`
+
+Allow manual selection if several subtitle files exist.
+
+Do not download subtitles from the internet.
+
+### Subtitle customization
+
+Provide:
+
+- Font size.
+- Font family where supported.
+- Font color.
+- Background color.
+- Background opacity.
+- Outline.
+- Shadow.
+- Bold.
+- Position.
+- Vertical offset.
+- Subtitle delay.
+- Alignment.
+- Reset to defaults.
+
+### Subtitle synchronization
+
+Allow moving subtitles forward or backward.
+
+The user must be able to correct subtitles that appear too early or too late.
+
+Provide practical adjustment increments.
+
+---
+
+# 19. Gesture controls
+
+Gestures must be configurable.
+
+### Left side of the screen
+
+Vertical swipe on the left side adjusts brightness.
+
+### Right side of the screen
+
+Vertical swipe on the right side adjusts volume.
+
+### Horizontal movement
+
+Horizontal swipe can seek forward or backward.
+
+### Double tap
+
+Allow double-tap seeking.
+
+Example:
+
+- Double-tap on the right side: seek forward.
+- Double-tap on the left side: seek backward.
+
+The seek interval must be configurable.
+
+### Other gestures
+
+- Single tap: show/hide playback controls.
+- Pinch: zoom.
+- Long press: temporarily increase playback speed.
+- Touch lock: disable accidental screen interactions.
+- Optional subtitle timing gesture.
+- Optional custom gesture actions.
+
+Allow each gesture to be enabled or disabled independently.
+
+---
+
+# 20. Brightness and volume gesture HUD — exact visual behavior
+
+This is an important design requirement.
+
+When the user adjusts brightness:
+
+- Show a compact indicator.
+- Show the brightness icon.
+- Show the current brightness percentage.
+- Use a short, smooth appearance/disappearance animation.
+- Update the percentage while the user moves their finger.
+- Do not show the full playback control interface.
+- Do not show a long vertical brightness bar.
+- Do not show a large horizontal slider.
+- Do not display unrelated controls.
+
+When the user adjusts volume:
+
+- Show a compact indicator.
+- Show the volume icon.
+- Show the current volume percentage.
+- Update the percentage while the user moves their finger.
+- Do not show the full playback control interface.
+- Do not show a long vertical volume bar.
+- Do not show a large horizontal slider.
+- Do not display unrelated controls.
+
+### Indicator behavior
+
+The brightness and volume HUD must be independent from the normal playback controls.
+
+When the user adjusts volume on the right side, only the compact volume HUD should appear.
+
+When the user adjusts brightness on the left side, only the compact brightness HUD should appear.
+
+The two indicators must not accidentally activate the normal control overlay.
+
+---
+
+# 21. Gesture sensitivity customization
+
+Provide a dedicated settings section for gesture sensitivity.
+
+Users must be able to customize:
+
+- Horizontal seek sensitivity.
+- Vertical volume sensitivity.
+- Vertical brightness sensitivity.
+- Pinch-to-zoom sensitivity.
+- Double-tap seek interval.
+- Long-press response.
+- Gesture activation threshold.
+- Touch movement threshold.
+
+### Volume sensitivity
+
+The default volume gesture should feel responsive and relatively fast.
+
+The user should not need a very long swipe to raise volume.
+
+Allow users to increase or decrease sensitivity.
+
+Also allow adjustment of how much volume changes for a given swipe distance.
+
+### Brightness sensitivity
+
+Allow users to adjust how quickly brightness changes during a vertical swipe.
+
+### Seek sensitivity
+
+Allow users to adjust how much playback position changes for a given horizontal swipe distance.
+
+### Pinch sensitivity
+
+Allow adjustment of zoom response.
+
+### Defaults
+
+Provide sensible, responsive default values.
+
+Persist all custom settings.
+
+Provide a Reset to Default option.
+
+Do not make sensitivity settings decorative; they must directly affect the actual gesture calculations.
+
+---
+
+# 22. Playback speed customization
+
+Provide playback-speed controls.
+
+Default available speeds should include:
+
+- 0.25x.
+- 0.5x.
+- 0.75x.
+- 1.0x.
+- 1.25x.
+- 1.5x.
+- 1.75x.
+- 2.0x.
+- 2.5x.
+- 3.0x.
+- 4.0x where supported.
+
+Allow custom speed values where practical.
+
+Users must be able to customize:
+
+- Default playback speed.
+- Available speed presets.
+- Speed step/increment.
+- Long-press temporary speed.
+- Whether speed is remembered per video.
+- Whether normal speed is restored after playback.
+
+Preserve audio/video synchronization.
+
+Preserve audio pitch where supported.
+
+Do not cause unnecessary playback interruptions when changing speed.
+
+---
+
+# 23. Aspect ratio, zoom and rotation
+
+Provide an aspect-ratio control accessible during playback.
+
+Support:
+
+- Original.
+- Fit.
+- Fill.
+- Crop.
+- Stretch.
+- 16:9.
+- 4:3.
+- Other useful ratios where practical.
+
+### Zoom
+
+- Pinch to zoom.
+- Zoom in.
+- Zoom out.
+- Reset zoom.
+- Pan the zoomed video.
+- Center the image.
+- Fit to screen.
+
+Provide a convenient zoom/aspect-ratio button.
+
+The user should be able to change these options without leaving playback.
+
+### Rotation
+
+- Automatic.
+- Portrait.
+- Landscape.
+- 90 degrees.
+- 180 degrees.
+- 270 degrees.
+
+Remember the selected behavior if configured.
+
+Do not unnecessarily restart the media player during orientation changes.
+
+---
+
+# 24. Video image adjustments
+
+Where supported by the playback engine, provide:
+
+- Brightness.
+- Contrast.
+- Saturation.
+- Hue.
+- Gamma.
+- Deinterlacing.
+
+Allow users to:
+
+- Change individual values.
+- Reset all values.
+- Save preferences.
+- Remember adjustments per video if practical.
+
+Do not enable expensive video filters unnecessarily.
+
+---
+
+# 25. Playback queue, repeat and shuffle
+
+Implement a proper video queue.
+
+Requirements:
+
+- Add a video to the queue.
+- Remove a queued video.
+- Reorder the queue.
+- View upcoming videos.
+- Play a selected queued item.
+- Clear the queue.
+- Play next.
+- Play previous.
+
+### Repeat modes
+
+- Repeat off.
+- Repeat current video.
+- Repeat entire queue.
+
+### Shuffle
+
+- Enable shuffle.
+- Disable shuffle.
+- Avoid immediately repeating the same item where practical.
+- Preserve correct queue behavior.
+
+### A–B repeat
+
+Allow the user to:
+
+1. Set Point A.
+2. Set Point B.
+3. Repeat the section between A and B.
+4. Clear A–B repeat.
+
+Validate that Point B is after Point A.
+
+---
+
+# 26. Bookmarks and chapters
+
+### Bookmarks
+
+- Add a bookmark at the current playback position.
+- Give the bookmark an optional name.
+- Display saved bookmarks.
+- Jump to a bookmark.
+- Rename bookmarks.
+- Delete bookmarks.
+- Persist bookmarks locally.
+
+### Chapters
+
+When the media file contains chapter metadata:
+
+- Detect chapters.
+- Display chapter titles where available.
+- Show chapter timestamps.
+- Jump to a chapter.
+- Move to the previous chapter.
+- Move to the next chapter.
+
+Do not fabricate chapter information for media files that do not contain it.
+
+---
+
+# 27. Picture-in-Picture and background playback
+
+Support Android Picture-in-Picture where available.
+
+Requirements:
+
+- Enter PiP during playback.
+- Continue the current video.
+- Support pause and resume.
+- Preserve playback position.
+- Handle returning to the normal player.
+- Handle orientation and lifecycle changes.
+- Avoid recreating the player unnecessarily.
+
+Background playback should be configurable.
+
+Do not introduce a separate audio-player interface.
+
+---
+
+# 28. Sleep timer
+
+Implement a configurable sleep timer.
+
+Options:
+
+- Stop after a specified duration.
+- Stop at the end of the current video.
+- Stop at the end of the current queue.
+- Cancel the timer.
+- Display remaining timer duration.
+
+Ensure that the timer cannot accidentally stop an unrelated future playback session.
+
+---
+
+# 29. Screenshot and frame-by-frame controls
+
+Provide a screenshot action to capture the current video frame where supported.
+
+Requirements:
+
+- Capture the actual video frame.
+- Save to an appropriate user-accessible location.
+- Handle Android storage permissions.
+- Avoid capturing playback controls as part of the video frame unless explicitly intended.
+
+Provide frame-by-frame stepping where supported by the playback engine.
+
+Do not promise perfect frame accuracy for every codec or hardware decoder.
+
+---
+
+# 30. Private Vault and security
+
+Implement a protected Private Vault.
+
+The Vault must not expose private media in the normal library.
+
+### Security
+
+- PIN creation.
+- PIN verification.
+- Biometric authentication where available.
+- Safe PIN reset through appropriate authentication.
+- Failed-authentication handling.
+- Protected vault access.
+- Secure file encryption at rest.
+- Android Keystore-backed key management.
+- AES-GCM or another appropriate authenticated encryption method.
+- Safe handling of interrupted encryption/decryption.
+
+### Vault operations
+
+- Add one video.
+- Add multiple videos.
+- Add videos from a folder.
+- Play a private video.
+- Restore a video from the Vault.
+- Delete a private video.
+- View private video details.
+
+### Important
+
+Never delete the original file before a successful, verified vault operation.
+
+Use safe temporary files and atomic replacement where possible.
+
+If an operation fails, recover the original media.
+
+Do not expose private thumbnails, paths or media metadata in normal browsing.
+
+Preserve vault data during application updates.
+
+---
+
+# 31. Local media scanning and storage
+
+Use Android MediaStore and Storage Access Framework appropriately.
+
+Support:
+
+- Internal storage.
+- User-selected folders.
+- External storage and SD cards where accessible.
+- Persisted folder access permissions.
+- Manual scanning.
+- Automatic refresh.
+- Newly added video detection.
+- Removed media detection.
+- Duplicate detection.
+- Hidden folder management.
+- Excluded folders.
+- Large libraries.
+
+### Scanning performance
+
+- Scan off the main thread.
+- Avoid blocking the UI.
+- Avoid repeated full scans unnecessarily.
+- Cache useful metadata.
+- Update changed entries incrementally where possible.
+- Handle inaccessible files safely.
+- Do not delete cached records merely because a temporary permission failure occurred.
+
+### Permissions
+
+Request only the permissions actually needed.
+
+Use modern Android storage APIs.
+
+Do not depend unnecessarily on unrestricted All Files Access.
+
+---
+
+# 32. Customization and Settings
+
+The settings system must be comprehensive.
+
+Every important feature should have a real setting.
+
+Settings must persist after closing the application.
+
+### A. General
+
+- Theme mode.
+- Accent color where supported.
+- Default home category.
+- Default grid/list view.
+- Grid columns.
+- Show/hide file extensions.
+- Show/hide hidden videos.
+- Automatic scanning.
+- Manual refresh.
+- Reset settings.
+
+### B. Playback
+
+- Default playback speed.
+- Available speed presets.
+- Default seek interval.
+- Autoplay next.
+- Remember playback position.
+- Save playback history.
+- Mark completed behavior.
+- Default aspect ratio.
+- Screen-on behavior.
+- Auto-hide controls duration.
+- Repeat preference.
+- Shuffle preference.
+
+### C. Decoder
+
+- Automatic decoder.
+- Hardware decoder.
+- Software decoder.
+- Automatic hardware-to-software fallback.
+- Per-video decoder preferences.
+- Decoder diagnostics.
+
+### D. Gestures
+
+- Enable/disable horizontal seeking.
+- Enable/disable vertical brightness.
+- Enable/disable vertical volume.
+- Enable/disable double-tap.
+- Enable/disable pinch-to-zoom.
+- Enable/disable long-press speed.
+- Seek sensitivity.
+- Volume sensitivity.
+- Brightness sensitivity.
+- Zoom sensitivity.
+- Double-tap seek interval.
+- Gesture threshold.
+
+### E. Volume and brightness
+
+- Default volume behavior.
+- Volume gesture sensitivity.
+- Brightness gesture sensitivity.
+- Maximum gesture response.
+- Compact HUD enable/disable.
+- Reset values.
+
+### F. Subtitles
+
+- Automatic subtitle loading.
+- Preferred subtitle language.
+- Default subtitle size.
+- Default subtitle color.
+- Default subtitle position.
+- Background opacity.
+- Outline.
+- Shadow.
+- Default subtitle delay.
+- Reset subtitle settings.
+
+### G. Audio inside video
+
+- Preferred audio language.
+- Audio delay.
+- Equalizer.
+- Custom equalizer presets.
+- Volume amplification where supported.
+- Stereo downmixing where supported.
+- Reset audio preferences.
+
+### H. Library
+
+- Automatic scanning.
+- Selected folders.
+- Excluded folders.
+- Hidden folders.
+- Sorting preferences.
+- Grid/list preference.
+- Recent history management.
+- Favorites management.
+- Playlist management.
+
+### I. Privacy
+
+- Private Vault.
+- Biometric protection.
+- PIN settings.
+- App lock.
+- Kids Lock.
+- Hidden media management.
+
+### J. Customization behavior
+
+Every setting must work.
+
+Do not create switches or sliders that have no effect.
+
+When the user changes a setting, update the relevant functionality immediately where safe.
+
+Provide sensible defaults and reset options.
+
+---
+
+# 33. App lock and Kids Lock
+
+Where appropriate, provide:
+
+- Application lock.
+- Biometric unlock.
+- PIN unlock.
+- Kids Lock during video playback.
+- Prevent accidental screen touches.
+- Prevent accidental exit.
+- Long-press or authenticated unlock.
+
+Kids Lock must not interfere with playback or audio/video synchronization.
+
+---
+
+# 34. Playback diagnostics
+
+Provide useful diagnostic information.
+
+For the current video, show available information such as:
+
+- File name.
+- Container.
+- Video codec.
+- Audio codec.
+- Video resolution.
+- Bit depth.
+- Frame rate.
+- Bitrate.
+- Audio sample rate.
+- Audio channel count.
+- Selected audio track.
+- Selected subtitle track.
+- Decoder type.
+- Hardware/software status.
+- Playback speed.
+- Playback position.
+- Dropped frames where measurable.
+- Decoder errors.
+- Playback state.
+
+Do not display fabricated values.
+
+Provide useful error messages for:
+
+- Unsupported files.
+- Corrupted media.
+- Missing files.
+- Decoder initialization failures.
+- Audio-track failures.
+- Subtitle failures.
+- Permission failures.
+
+---
+
+# 35. Architecture and code quality
+
+Build a clean, maintainable application.
+
+Avoid putting all functionality into one enormous Activity.
+
+Separate responsibilities.
+
+Use appropriate components for:
+
+- Media library.
+- Media scanning.
+- Media metadata.
+- Playback engine.
+- Playback state.
+- Seek coordination.
+- Decoder management.
+- Subtitle handling.
+- Audio track handling.
+- Settings.
+- Playlists.
+- Favorites.
+- Recent history.
+- Bookmarks.
+- Vault security.
+- File operations.
+- UI presentation.
+- Diagnostics.
+
+Use stable identifiers for media and folders.
+
+Avoid relying only on filenames as unique identifiers.
+
+Handle `content://` URIs and file access correctly.
+
+Avoid memory leaks.
+
+Avoid blocking the main thread.
+
+Avoid unnecessary dependencies.
+
+Use robust error handling.
+
+Keep code readable and modular.
+
+Do not use arbitrary delays as a substitute for correct lifecycle or decoder synchronization.
+
+---
+
+# 36. Target device and performance testing
+
+Use the following device as an important real-world validation target:
+
+**Infinix Hot 50i, 6 GB RAM, Android 14.**
+
+Optimize for this device while keeping the architecture compatible with other Android devices.
+
+Test:
+
+- 720p.
+- 1080p.
+- 2K where hardware permits.
+- 10-bit HEVC where hardware permits.
+- High-bitrate videos.
+- Different frame rates.
+- Different audio tracks.
+- Embedded subtitles.
+- External subtitles.
+
+If a particular codec or 10-bit profile is unsupported by the device hardware, report the limitation accurately.
+
+Do not claim universal 2K/10-bit performance without testing.
+
+---
+
+# 37. Mandatory playback regression tests
+
+These tests are essential.
+
+### Short-video rendering
+
+Test a video approximately 4–5 seconds long.
+
+Expected result:
+
+- Video is visible from the beginning.
+- Audio works.
+- No black screen.
+- No audio-only playback.
+- No missing first frames caused by incorrect surface initialization.
+
+### Normal startup
+
+- Open a video.
+- Verify that the first frame appears quickly.
+- Verify that there is no audible click or tick.
+- Verify that audio starts cleanly.
+- Verify that playback is synchronized.
+
+### Seeking
+
+Test:
+
+1. Play a longer video.
+2. Seek from 01:00 to 02:00.
+3. Seek from 02:00 to 05:00.
+4. Immediately seek from 05:00 back to 02:00.
+5. Perform repeated rapid seeking.
+6. Drag the timeline continuously.
+7. Seek close to the beginning.
+8. Seek close to the end.
+
+Expected result:
+
+- The latest seek request wins.
+- No long unnecessary freeze.
+- No repeated decoder restart.
+- No audio/video desynchronization.
+- No avoidable stutter after seeking.
+
+### Playback controls
+
+Test:
+
+- Play/pause.
+- Speed change.
+- Mute.
+- Volume adjustment.
+- Brightness adjustment.
+- Aspect ratio.
+- Zoom.
+- Rotation.
+- Subtitle switching.
+- Audio-track switching.
+- Screen lock.
+- PiP.
+- Background playback.
+- Sleep timer.
+
+### Library tests
+
+Test:
+
+- Scanning.
+- Search.
+- Recently Played.
+- Favorites.
+- Recently Added.
+- Unplayed.
+- Playlists.
+- Folder menus.
+- File menus.
+- Independent folder sorting.
+- Independent file sorting.
+- Rename.
+- Share.
+- Delete.
+- Hidden folders.
+- Multi-selection.
+
+### Resume tests
+
+- Play a video and exit.
+- Relaunch the app.
+- Press Home Resume.
+- Confirm that the last-played video opens at the saved position.
+- Enter a different folder.
+- Press its Resume action.
+- Confirm that the last-played video from that folder opens.
+
+### Vault tests
+
+- Create PIN.
+- Unlock with PIN.
+- Unlock with biometrics.
+- Move video into Vault.
+- Play private video.
+- Restore video.
+- Test interrupted operations.
+- Verify that private files do not appear in normal library results.
+
+### Offline tests
+
+Enable airplane mode.
+
+Verify that:
+
+- The app launches.
+- Local videos are discovered.
+- Videos play.
+- Subtitles load.
+- Settings work.
+- Playlists work.
+- Vault works.
+- Search works.
+- No core feature depends on internet access.
+
+---
+
+# 38. Implementation workflow
+
+Do not attempt to implement every feature in one uncontrolled code change.
+
+Use phases.
+
+### Phase 1 — Repository and architecture inspection
+
+- Inspect the complete current repository.
+- Understand its existing features and dependencies.
+- Identify functionality that must be retained.
+- Create a new architecture plan.
+- Identify risky areas.
+
+### Phase 2 — Core application and library
+
+- Establish Nexa Player identity.
+- Build the new application architecture.
+- Implement local video scanning.
+- Implement folders.
+- Implement search.
+- Implement Recently Played.
+- Implement Favorites.
+- Implement Recently Added.
+- Implement Unplayed.
+- Implement sorting isolation.
+- Implement playlists.
+
+### Phase 3 — Playback engine
+
+- Integrate the selected mature playback engine.
+- Implement surface lifecycle correctly.
+- Implement audio/video track handling.
+- Implement decoder management.
+- Implement playback controls.
+- Implement seeking.
+- Implement speed control.
+- Implement synchronization.
+- Verify short-video rendering.
+
+### Phase 4 — Advanced playback
+
+- Implement gestures.
+- Implement sensitivity settings.
+- Implement brightness and volume HUD.
+- Implement subtitles.
+- Implement audio adjustments.
+- Implement zoom and aspect ratio.
+- Implement A–B repeat.
+- Implement bookmarks.
+- Implement queue and shuffle.
+- Implement PiP.
+- Implement sleep timer.
+
+### Phase 5 — Privacy and file management
+
+- Implement Private Vault.
+- Implement biometric protection.
+- Implement file operations.
+- Implement folder and file menus.
+- Implement multi-selection.
+- Implement hidden folders.
+
+### Phase 6 — UI/UX completion
+
+As the UI/UX designer, finalize the new Nexa Player design.
+
+Ensure every screen and component is connected to real functionality.
+
+Use the supplied logo asset when available.
+
+Do not copy the reference repository's design.
+
+### Phase 7 — Optimization and verification
+
+- Optimize media scanning.
+- Optimize playback.
+- Optimize decoder handling.
+- Optimize seeking.
+- Check memory usage.
+- Check lifecycle handling.
+- Run the full regression checklist.
+- Build the debug APK.
+- Fix all build errors.
+
+---
+
+# 39. Definition of done
+
+The application is not complete merely because the APK builds.
+
+A feature is complete only when:
+
+1. Its functionality is implemented.
+2. Its UI control is connected.
+3. Its setting persists if applicable.
+4. It works after application restart where expected.
+5. It handles errors correctly.
+6. It does not break existing functionality.
+7. It has been tested.
+
+Provide a final report with:
+
+- Architecture overview.
+- Implemented features.
+- Preserved reference features.
+- New features.
+- Modified source files.
+- Codec compatibility results.
+- Hardware/software decoder results.
+- Playback test results.
+- Seeking test results.
+- Offline test results.
+- Device test results.
+- Known limitations.
+- Build status.
+- APK location.
+
+Clearly distinguish between:
+
+- Implemented and tested.
+- Implemented but not device-tested.
+- Device-dependent.
+- Not implemented.
+
+Never claim that a codec, feature or performance result has been verified if it has not been tested.
+
+---
+
+# FINAL INSTRUCTION
+
+Build **Nexa Player** as a premium, modern, powerful and completely offline Android video player.
+
+The functional reference repository is provided to identify and preserve requested functionality—not to copy its design.
+
+Design the complete user experience yourself as a professional UI/UX designer.
+
+The application must be video-focused, with no standalone audio player and no casting.
+
+Prioritize smooth playback, responsive seeking, correct synchronization, clean audio startup, 1080p/2K and supported 10-bit compatibility, extensive customization, reliable local media management and secure Private Vault functionality.
+
+Every feature must have a clear purpose, a working implementation, appropriate controls and persistent settings where needed.
+
+Build carefully, test thoroughly and deliver a stable, polished application—not just a collection of screens and buttons.
